@@ -14,7 +14,8 @@ window.__HAS_WEBGL2=(function(){
 })();
 if(!window.__HAS_WEBGL2){
   var __m=new URLSearchParams(location.search).get('scene')||'overview';
-  var __map={fangpu:'fangpu',jiuzhou:'jiuzhou',zhengda:'zhengda',dashuifa:'dashuifa',overview:'overview',haiyantang:'overview'};
+  /* __map:v4 景区 ID → v3 景区 ID 的降级映射,保证降级时深链景区不丢(v3 顶层即解析 ?scene=);v3 无「海晏堂」,降级落到「大水法」 */
+  var __map={fangpu:'fangpu',jiuzhou:'jiuzhou',zhengda:'zhengda',dashuifa:'dashuifa',overview:'overview',haiyantang:'dashuifa'};
   location.replace('../v3/index.html?fallback=1&scene='+(__map[__m]||'overview'));
 }
 </script>

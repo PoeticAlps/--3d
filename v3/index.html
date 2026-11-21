@@ -2942,6 +2942,17 @@ try {
   animateParticles();
   updateLoadStatus('正在初始化引擎...');
   init();
+  /* 深链:?scene=xxx 直达景区(v4 不支持 WebGL2 时降级至此并透传场景参数);v3 无「海晏堂」,映射到「大水法」 */
+  (function(){
+    var sc=new URLSearchParams(location.search).get('scene');
+    if(!sc) return;
+    if(!SCENES[sc]) sc=(sc==='haiyantang')?'dashuifa':'';
+    if(!sc||!SCENES[sc]) return;
+    setTimeout(function(){
+      var btn=document.querySelector('.scene-btn[data-scene="'+sc+'"]');
+      if(btn) btn.click();
+    },600);
+  })();
 } catch(e) {
   console.error('INIT ERROR:', e);
   updateLoadStatus('加载出错: ' + e.message + ' — 正在重试...');
