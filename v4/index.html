@@ -3217,14 +3217,28 @@ function guideAnswer(){
   var inp=document.getElementById('guideInput');
   var q=(inp.value||'').trim();
   if(!q) return;
-  var d=GUIDE_DATA[currentScene]||GUIDE_DATA.overview;
-  var best=null,bestScore=0;
-  d.qa.forEach(function(item){
-    var score=0;
-    item.k.forEach(function(kw){ if(q.indexOf(kw)>=0) score+=kw.length; });
-    if(score>bestScore){ bestScore=score; best=item; }
+  /* 全局检索:遍历所有景区的问答池打分取最高分(沿用 kw.length 加权);站在任一景区都能问到别处的考据 */
+  var best=null,bestScore=0,bestScene=null;
+  Object.keys(GUIDE_DATA).forEach(function(sk){
+    var sd=GUIDE_DATA[sk];
+    (sd.qa||[]).forEach(function(item){
+      var score=0;
+      item.k.forEach(function(kw){ if(q.indexOf(kw)>=0) score+=kw.length; });
+      if(score>bestScore){ bestScore=score; best=item; bestScene=sk; }
+    });
   });
-  var ans=best?('<b>小桂:</b>'+best.a):('<b>小桂:</b>这个问题我还没整理到考据笔记里。试试问我:名字由来、屋顶颜色、喷泉原理、水力钟、兽首下落、Blender 建模方法……');
+  var ans;
+  if(best){
+    var hitTitle=(SCENES[bestScene]&&SCENES[bestScene].title)||bestScene;
+    var curTitle=(SCENES[currentScene]&&SCENES[currentScene].title)||currentScene;
+    var lead='<b>小桂:</b>';
+    /* 命中景区与当前画面不一致时,加限定语点明答案出处,避免与眼前景物混淆 */
+    if(bestScene!==currentScene) lead+='这个问题记在「'+hitTitle+'」名下(当前画面是「'+curTitle+'」):<br>';
+    ans=lead+best.a+' <i>（'+hitTitle+'）</i>';
+    gWhere.textContent=hitTitle; /* 同步更新所在景区指示 */
+  }else{
+    ans='<b>小桂:</b>这个问题我还没整理到考据笔记里。试试问我:名字由来、屋顶颜色、喷泉原理、水力钟、兽首下落、Blender 建模方法……';
+  }
   guideSay(ans,true);
   inp.value='';
 }
