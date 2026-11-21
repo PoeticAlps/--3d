@@ -21,26 +21,49 @@
 
 圆明园，始建于康熙四十六年（1707年），由圆明园、长春园、绮春园三园组成，占地5200余亩，是清代大型皇家园林，被誉为"万园之园"。1860年遭英法联军焚毁后，仅余残垣断壁。
 
-本项目以**AI辅助3D重建**为核心技术手段，通过历史文献研究、古画参考、AI图像生成与3D建模相结合的方式，对圆明园4大核心景区进行数字复原，并以**Web端实时3D交互展示**的形式，让观者身临其境感受这座"万园之园"的辉煌盛景。
+本项目以**AI辅助3D重建**为核心技术手段，通过历史文献研究、古画参考、AI图像生成与3D建模相结合的方式，对圆明园6大核心景区进行数字复原（其中方壶胜境、大水法、海晏堂三处为考据级精细复原），并以**Web端实时3D交互展示**的形式，让观者身临其境感受这座"万园之园"的辉煌盛景。
 
 ---
 
-## 🖥️ 两个展示入口
+## 🖥️ 三个展示入口
 
-本仓库提供**双入口**，两个页面均为自包含单文件 HTML，主题一致、定位互补：
+本仓库提供**三套入口**，页面主题一致、定位互补：
 
 | 入口 | 定位 | 说明 |
 |------|------|------|
-| **圆明园.html**（根目录） | 🏛️ **实景模型版** | 程序化重建的四大景区环境 + 加载真实扫描级四合院实体 GLB 模型（`v3/models/chinese_courtyard_optimized.glb`），通过 GLTFLoader + MeshoptDecoder 本地解码加载 |
-| **v3/index.html** | 🏞️ **程序化场景版** | 纯程序化建模的完整场景（九州清晏、大水法、方壶胜境、正大光明），零模型依赖、零外部网络请求，单文件即可打开 |
+| **v4/index.html** | 🌟 **旗舰版（主线）** | 6 大景区 + 3 个考据级精细复原 GLB + AI 导游「小桂」跨景区问答 + 白天/黄昏氛围模式；Three.js r180，需 WebGL2，不支持时自动降级到 v3 并保留深链景区 |
+| **v3/index.html** | 🏞️ **经典轻量版** | WebGL1 兼容的纯程序化场景（全景、九州清晏、大水法、方壶胜境、正大光明），零模型依赖、零外部网络请求，单文件即可打开 |
+| **圆明园.html**（根目录） | 🏛️ **实景模型版** | 程序化重建的景区环境 + 加载真实扫描级四合院实体 GLB 模型（`v3/models/chinese_courtyard_optimized.glb`），通过 GLTFLoader + MeshoptDecoder 本地解码加载 |
 
-两版均使用本地 `three.min.js` + 内联 OrbitControls 实现，无 CDN 依赖，可离线运行。
+根目录 `index.html` 是跳转页，3 秒后自动进入 **v4/index.html**。
+
+三版均使用本地 Three.js 运行时 + 内联 OrbitControls 实现，无 CDN 依赖，可离线运行。
+
+### 🔗 v4 深链参数
+
+| 参数 | 取值 | 说明 |
+|------|------|------|
+| `scene` | `overview` / `jiuzhou` / `fangpu` / `zhengda` / `dashuifa` / `haiyantang` | 直达指定景区 |
+| `fine` | `1` | 直达景区并自动开启精细复原模式（方壶胜境 / 大水法 / 海晏堂） |
+| `tour` | `1` | 印象片模式：跳过开场与飞行动画，直接落位并渲染单帧 |
+
+示例：`v4/index.html?scene=haiyantang&fine=1`
+
+### 🏯 v4 精细复原模型（考据级 GLB）
+
+| 景区 | 文件 | 体积 | 说明 |
+|------|------|------|------|
+| 方壶胜境 | `v4/models/fangpu_high.glb` | 8.7 MB | 逐构件考据建模（须弥座/斗拱/瓦垄/栏杆），琼华楼构件 127 处 |
+| 大水法 | `v4/models/dashuifa_high.glb` | 931 KB | 喷泉群与西洋楼立面精细复原 |
+| 海晏堂 | `v4/models/haiyantang_high.glb` | 1.2 MB | 十二兽首喷泉与蓄水楼精细复原 |
+
+> 三个精细模型由 `v4/blender/` 下的 bpy 脚本程序化生成，共 4,236 行脚本、含 484 处考据注释。
 
 ---
 
 ## 🌐 在线访问（GitHub Pages）
 
-仓库将启用 GitHub Pages，启用后访问地址格式：
+仓库已启用 GitHub Pages，访问地址：
 
 ```
 https://poeticalps.github.io/--3d/
@@ -48,10 +71,11 @@ https://poeticalps.github.io/--3d/
 
 | 页面 | URL |
 |------|-----|
-| 实景模型版（根目录入口） | `https://poeticalps.github.io/--3d/` → `圆明园.html` |
-| 程序化场景版 | `https://poeticalps.github.io/--3d/v3/index.html` |
+| 旗舰版 v4 | `https://poeticalps.github.io/--3d/v4/index.html` |
+| 经典版 v3 | `https://poeticalps.github.io/--3d/v3/index.html` |
+| 实景模型版 | `https://poeticalps.github.io/--3d/圆明园.html` |
 
-> 注：Pages 首页默认指向仓库根目录，可通过根目录 `index.html`（如后续添加跳转页）或直接访问上述具体文件 URL 进入对应版本。
+> 注：Pages 首页即仓库根目录的 `index.html` 跳转页，3 秒后自动进入 v4；也可直接访问上述具体 URL。
 
 ---
 
@@ -83,14 +107,24 @@ npx @gltf-transform/cli optimize v3/models/chinese_courtyard.glb \
 
 ## ✨ 功能特性
 
-### 🏞️ 四大核心景区
+### 🏞️ 六大核心景区（v4 旗舰版）
 
 | 景区 | 说明 | 特色 |
 |------|------|------|
+| **圆明三园 · 全景** | 三园总览 | 整体水系、地势与云雾氛围 |
 | **九州清晏** | 后湖核心，九岛环水，象征华夏九州 | 黄琉璃瓦主殿、九岛桥梁系统 |
-| **大水法** | 西洋楼核心，巴洛克+洛可可风格 | 三拱门+十二生肖铜首喷泉群 |
-| **方壶胜境** | 仿神仙仙境，水上楼阁 | 七层宝塔、九座桥梁、假山群 |
+| **大水法** | 西洋楼核心，巴洛克+洛可可风格 | 三拱门+十二生肖铜首喷泉群；精细复原 GLB |
+| **方壶胜境** | 仿神仙仙境，水上楼阁 | 七层宝塔、九座桥梁、假山群；精细复原 GLB |
 | **正大光明** | 圆明园正殿，朝政举行地 | 重檐庑殿顶、华表、石狮 |
+| **海晏堂** | 十二生肖水力钟西洋楼 | 兽首按时报时、蓄水楼；精细复原 GLB |
+
+### 🧑‍🏫 v4 旗舰版新增能力
+
+- **AI 导游「小桂」** — 6 景区讲解词 + 考据问答（跨景区全局检索，命中时标注出处景区），支持语音朗读
+- **🌗 氛围模式** — 白天 / 黄昏一键切换，太阳高度角、色温、雾色、曝光、水面反射全链联动
+- **🏯 精细复原模式** — 考据级 GLB 与意向版场景随时切换（未启用精细模式时释放 GPU 资源）
+- **🔗 深链直达** — `?scene=` / `?fine=1` / `?tour=1`，可分享到具体景区与精细形态
+- **🎞️ 印象片模式** — `?tour=1` 跳过开场动画，直接落位并渲染单帧，便于录屏
 
 ### 🎮 交互体验
 - 🖱️ **鼠标左键旋转** — 360°全景浏览
@@ -138,20 +172,31 @@ npx @gltf-transform/cli optimize v3/models/chinese_courtyard.glb \
 
 ```
 yuanmingyuan-3d/
+├── index.html                   # 🏠 跳转页（3 秒后自动进入 v4/index.html）
+├── v4/                          # 🌟 旗舰版（当前主线）
+│   ├── index.html               # v4 入口（6 景区 + 精细 GLB + AI 导游 + 氛围模式）
+│   ├── lib/                     # Three.js r180 打包运行时（three180.js + addons）
+│   ├── three.min.js             # Three.js 运行时（v4 版）
+│   ├── models/
+│   │   ├── fangpu_high.glb      # 方壶胜境 考据级精细模型（8.7MB）
+│   │   ├── dashuifa_high.glb    # 大水法 考据级精细模型（931KB）
+│   │   └── haiyantang_high.glb  # 海晏堂 考据级精细模型（1.2MB）
+│   ├── blender/                 # 三个精细模型建模脚本（bpy，4,236 行含考据注释）
+│   └── reference/               # 《四十景图咏》等参考图
 ├── 圆明园.html                 # 🏛️ 实景模型版入口（程序化景区 + 实体四合院GLB）
 ├── three.min.js                # Three.js r160 运行时（根目录版）
 ├── GLTFLoader.js               # GLTF 加载器（根目录版）
 ├── MeshoptDecoder.js           # Meshopt 解码器（WASM, 主线程）
 ├── logo.svg / ico.jpg / compass.svg  # 品牌素材
 ├── v3/
-│   ├── index.html              # 🏞️ 程序化场景版入口（2948行单文件，纯程序化）
+│   ├── index.html              # 🏞️ 经典轻量版入口（WebGL1 兼容，5 景区）
 │   ├── three.min.js            # Three.js 运行时（v3版）
 │   ├── logo.svg / ico.jpg / compass.svg / UI_DESIGN_PLAN.md
 │   └── models/
 │       ├── chinese_courtyard_optimized.glb  # 🌟 优化后实体模型（10.3MB）
 │       └── chinese_courtyard.glb            # 原版模型（98MB，仅在git历史中保留）
 ├── models/                     # 历史参考图片（圆明园四十景图等，6.3MB）
-├── docs/                       # 项目文档（进度/工作流/UI设计方案等）
+├── docs/                       # 项目文档（进度/工作流/UI设计方案/参赛说明书/视频等）
 ├── scripts/                    # Blender 场景构建与渲染脚本
 │   ├── build_scene.py          # 场景构建
 │   ├── build_scene_ultra.py    # 完整场景超级建模
@@ -166,14 +211,25 @@ yuanmingyuan-3d/
 
 ## 🚀 使用方法
 
-### 方式一：程序化场景版（可直接打开）
+### 方式一：旗舰版 v4（推荐，需本地服务器）
+
+v4 需要通过 HTTP 加载精细 GLB 模型（浏览器对 `file://` 协议下的模型加载有限制）：
+
+```bash
+# 在仓库根目录启动本地服务器
+python3 -m http.server 8080
+# 浏览器访问 http://localhost:8080/v4/index.html
+# 深链示例：http://localhost:8080/v4/index.html?scene=haiyantang&fine=1
+```
+
+### 方式二：经典轻量版 v3（可直接打开）
 
 ```bash
 # v3/index.html 零模型依赖，直接双击打开即可
 open v3/index.html
 ```
 
-### 方式二：实景模型版（需本地服务器）
+### 方式三：实景模型版（需本地服务器）
 
 `圆明园.html` 需要通过 HTTP 加载 GLB 模型（浏览器对 `file://` 协议下的模型加载有限制）：
 
@@ -183,7 +239,7 @@ python3 -m http.server 8080
 # 浏览器访问 http://localhost:8080/圆明园.html
 ```
 
-### 方式三：Blender场景构建
+### 方式四：Blender场景构建
 
 ```bash
 # 在Blender中运行场景构建脚本
@@ -220,9 +276,11 @@ scene.fog = new THREE.Fog(0x9bb8cc, 60, 280);
 renderer.toneMappingExposure = 1.35;
 ```
 
+v4 旗舰版的同名参数集中在 `v4/index.html` 的 `SCENES` / `FINE_DEF` / `GUIDE_DATA` 三个配置对象中。
+
 ### 添加新景区
 
-在 `SCENES` 配置对象中添加：
+在 `SCENES` 配置对象中添加（以 v3 为例）：
 
 ```javascript
 SCENES['newScene'] = {
@@ -240,7 +298,7 @@ SCENES['newScene'] = {
 
 ## 📝 设计说明（200字以内）
 
-本作品以"重生·圆明园"为主题，运用AI辅助3D重建技术，对圆明园九州清晏、大水法、方壶胜境、正大光明四大核心景区进行数字复原。通过TripoSR/Meshy实现图片转3D，Blender完成场景组装与精细建模，Three.js打造Web端实时交互展示。作品包含程序化生成的歇山顶、庑殿顶等传统建筑结构，自定义GLSL天空穹顶着色器，以及完整的植被、水体、假山环境系统。以数字化方式重现"万园之园"的辉煌盛景，探索AI技术在文化遗产保护与传承中的创新应用。
+作品以"重生·圆明园"为主题，用AI辅助3D重建圆明园全景、九州清晏、大水法、方壶胜境、正大光明、海晏堂六大景区数字复原。TripoSR/Meshy图片转3D，Blender完成组装与考据建模，Three.js r180实现Web端交互。含歇山顶、庑殿顶古建结构、GLSL天空穹顶着色器、植被水体假山系统，以及AI导游问答与昼夜氛围切换。以数字化重现"万园之园"，探索AI在文化遗产传承中的创新应用。
 
 ---
 
@@ -279,5 +337,5 @@ SCENES['newScene'] = {
 
 - 📄 [参赛作品说明书](docs/参赛作品说明书.md) — 作品概述 / 考据依据 / 技术路线 / AI 辅助工作流
 - 🎬 [漫游印象片](docs/video/圆明园漫游印象.mp4) — 全景 → 方壶胜境 → 大水法 → 海晏堂(15 秒)
-- 🧾 建模脚本(工作量证明):[方壶胜境](v4/blender/fanghu_build.py) · [大水法](v4/blender/dashuifa_build.py) · [海晏堂](v4/blender/haiyantang_build.py) — 共 3,437 行考据注释
+- 🧾 建模脚本(工作量证明):[方壶胜境](v4/blender/fanghu_build.py) · [大水法](v4/blender/dashuifa_build.py) · [海晏堂](v4/blender/haiyantang_build.py) — 共 4,236 行脚本,含 484 处考据注释
 - 🖼 参考图:《圆明园四十景图咏》绢画([v4/reference/](v4/reference/))
