@@ -2938,14 +2938,19 @@ function flyTo(key){
     controls.target.copy(animState.toL);
     animState.flying=false;
     forceHideLoading();
-    /* 印象片:tour 模式下自动加载精细模型(有定义的景区) */
-    if(FINE_DEF[key]&&!fineSt[key].active){ fineArea=key; loadFine(key); }
+    /* 印象片:tour 模式下自动加载精细模型(有定义的景区);单帧渲染排在模型加载完成之后 */
+    var fineReady=Promise.resolve(false);
+    if(FINE_DEF[key]&&!fineSt[key].active){
+      fineArea=key;
+      fineReady=loadFine(key);
+    }
     setTimeout(function(){
       var le=document.getElementById('loading');
       if(le){ le.style.transition='none'; le.style.display='none'; le.remove(); }
       var pc=document.getElementById('particleCanvas');
       if(pc){ pc.style.transition='none'; pc.style.display='none'; }
-      try{ renderer.render(scene,camera); }catch(e){}
+      /* 等精细模型就绪后再出帧,避免录屏拿到意向版而非精细复原版 */
+      fineReady.then(function(){ try{ renderer.render(scene,camera); }catch(e){} });
     },1500);
   }
 }
@@ -2964,7 +2969,7 @@ var FINE_DEF={
           fine:{cam:[88,15,128],look:[45,7,105]},matEnv:0.4,matMul:0.92,
           hide:function(){},show:function(){}}
 };
-var fineSt={fangpu:{loaded:false,loading:false,active:false},dashuifa:{loaded:false,loading:false,active:false},haiyantang:{loaded:false,loading:false,active:false}};
+var fineSt={fangpu:{loaded:false,loading:false,active:false,pending:null},dashuifa:{loaded:false,loading:false,active:false,pending:null},haiyantang:{loaded:false,loading:false,active:false,pending:null}};
 var fineArea=null;
 var fineBtn=document.createElement('button');
 fineBtn.id='fineBtn';
@@ -3025,8 +3030,12 @@ function applyFine(area){
 }
 function loadFine(area){
   var st=fineSt[area],def=FINE_DEF[area];
-  if(st.loading||st.loaded) return;
+  if(!st||!def) return Promise.resolve(false);
+  if(st.loaded) return Promise.resolve(true);
+  if(st.pending) return st.pending; /* 复用进行中的加载 */
   st.loading=true; refreshFineBtn();
+  /* 返回 Promise:就绪=true / 失败=false,供调用方排期(印象片单帧需等模型就绪) */
+  st.pending=new Promise(function(resolve){
   new THREE.GLTFLoader().load(def.file,function(g){
     var s=def.scale;
     g.scene.scale.setScalar(s);
@@ -3046,15 +3055,19 @@ function loadFine(area){
     });
     st.group=g.scene;
     world.add(g.scene);
-    st.loaded=true; st.loading=false;
+    st.loaded=true; st.loading=false; st.pending=null;
     st.active=true;
     applyFine(area);
+    resolve(true);
   },function(ev){
     fineBtn.textContent='⏳ 加载 '+(ev.total?Math.round(ev.loaded/ev.total*100)+'%':'…');
   },function(e){
-    st.loading=false; refreshFineBtn();
+    st.loading=false; st.pending=null; refreshFineBtn();
     fineBtn.textContent='⚠ 精细模型加载失败';
+    resolve(false);
   });
+  });
+  return st.pending;
 }
 /* 深链:?scene=fangpu&fine=1 直达景区/精细模式(便于分享与测试) */
 var qs=new URLSearchParams(location.search);
@@ -3354,6 +3367,17 @@ window.addEventListener('resize', function(){
 });
 
 /* ==================== 启动 ==================== */
+/* 强制隐藏 loading 遮罩(幂等;语义对齐 v3 同名函数,v4 无粒子画布需清理) */
+var loadingForced=false;
+function forceHideLoading(){
+  if(loadingForced) return;
+  loadingForced=true;
+  var el=document.getElementById('loading');
+  if(el&&!el.classList.contains('hide')){
+    el.classList.add('hide');
+    setTimeout(function(){ if(el) el.style.display='none'; },900);
+  }
+}
 try{
   init();
   animate();
