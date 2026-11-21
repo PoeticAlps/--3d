@@ -75,5 +75,5 @@
 ---
 
 ## 输出
-- 原地更新: `/Users/saint/Desktop/WX hermes workspace/yuanmingyuan-3d/v3/index.html`
+- 原地更新: `<workspace>/yuanmingyuan-3d/v3/index.html`
 - 计划文件: `PLAN_loading_ui.md`

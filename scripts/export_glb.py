@@ -6,7 +6,7 @@ import bpy
 import os
 
 # 导出路径
-output_dir = "/Users/saint/Desktop/hermes-workspace-2/yuanmingyuan-3d/output"
+output_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
 os.makedirs(output_dir, exist_ok=True)
 
 # 导出GLB

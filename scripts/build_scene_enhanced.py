@@ -8,7 +8,7 @@ import os
 import random
 from mathutils import Vector
 
-OUTPUT_DIR = "/Users/saint/Desktop/hermes-workspace-2/yuanmingyuan-3d/output"
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
 OUTPUT_GLB = os.path.join(OUTPUT_DIR, "yuanmingyuan_enhanced.glb")
 
 def clear_scene():

@@ -48,7 +48,7 @@
 - 作品提交：2026-07-20
 
 ### 📁 工作区
-- 主工作区：/Users/saint/Desktop/WX hermes workspace/yuanmingyuan-3d/
+- 主工作区：<workspace>/yuanmingyuan-3d/
 - V3界面：v3/index.html（端口8766）
 <<<<<<< HEAD
 - 渲染脚本：render_quality_upgrade.py（Blender 5.1安全版）

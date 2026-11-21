@@ -1,5 +1,6 @@
 # Hermes Agent 完整交接文档
 > 最后更新：2026-06-12 | Profile: second | 平台: WeChat DM
+> ⚠️ 本文档不含凭据：所有 API Key / Token 已脱敏为 `***`，凭据见本机 `~/.hermes/profiles/second/.env`（不入库）；本机绝对路径统一用 `<workspace>` / `<home>` 占位。
 
 ---
 
@@ -7,8 +8,8 @@
 
 | 字段 | 值 |
 |------|-----|
-| 姓名 | 张艺 |
-| 学校 | 广西艺术学院 |
+| 姓名 | `***`（已脱敏） |
+| 学校 | `***`（已脱敏） |
 | 专业 | 设计学 |
 | GitHub | PoeticAlps |
 | 指导教师 | 待定 |
@@ -32,10 +33,10 @@
 ### 关键路径
 | 用途 | 路径 |
 |------|------|
-| **工作区（WX）** | `/Users/saint/Desktop/WX hermes workspace/` |
-| **圆明园项目** | `/Users/saint/Desktop/WX hermes workspace/yuanmingyuan-3d/` |
+| **工作区（WX）** | `<workspace>/` |
+| **圆明园项目** | `<workspace>/yuanmingyuan-3d/` |
 | **V3展示页** | `yuanmingyuan-3d/v3/index.html`（端口8766 serve） |
-| **桌面** | `/Users/saint/Desktop/` |
+| **桌面** | `<home>/Desktop/` |
 | **Hermes Profile** | `~/.hermes/profiles/second/` |
 | **配置文件** | `~/.hermes/profiles/second/config.yaml` |
 | **环境变量** | `~/.hermes/profiles/second/.env` |
@@ -43,13 +44,13 @@
 | **技能目录** | `~/.hermes/profiles/second/skills/` |
 | **记忆文件** | `~/.hermes/profiles/second/memories/`（MEMORY.md, USER.md） |
 | **日志** | `~/.hermes/profiles/second/logs/` |
-| **备份** | `~/Desktop/hermes-config-backup/` |
-| **旧备份** | `~/Desktop/agent 工作区/hermes/hermes-workspace-2/` |
+| **备份** | `<home>/Desktop/hermes-config-backup/` |
+| **旧备份** | `<home>/Desktop/agent 工作区/hermes/hermes-workspace-2/` |
 | **Blender插件** | `~/Library/Application Support/Blender/5.1/scripts/addons/` |
-| **桌面屋顶模型** | `~/Desktop/roof_models/`（8个传统屋顶blend文件） |
+| **桌面屋顶模型** | `<home>/Desktop/roof_models/`（8个传统屋顶blend文件） |
 | **Rust** | `~/.cargo/bin/rustc`（1.96.0） |
-| **Tauri项目** | `/Users/saint/tauri-app/` |
-| **EasyHermes** | `~/Desktop/EasyHermes_macOS_files/`（未解压运行） |
+| **Tauri项目** | `<home>/tauri-app/` |
+| **EasyHermes** | `<home>/Desktop/EasyHermes_macOS_files/`（未解压运行） |
 
 ### 软件版本
 - Blender 5.1.1（`/Applications/Blender.app`）
@@ -75,17 +76,17 @@
 |------|------|
 | LLM Model | mimo-v2.5 (Xiaomi MiMo) |
 | Provider URL | `token-plan-sgp.xiaomimimo.com/v1` |
-| OpenClaw Key | `tp-sis27...5tcynfv9`（URL=token-plan-sgp.xiaomimimo.com/v1） |
-| Reasonix | v1.2.0，同OpenClaw的sk-* key，base_url=api.xiaomimimo.com/v1 |
+| OpenClaw Key | `***`（凭据见本机 `~/.hermes/profiles/second/.env`） |
+| Reasonix | v1.2.0，复用 OpenClaw 的 key（同见 `.env`），base_url=api.xiaomimimo.com/v1 |
 | 搜索引擎 | Tavily（主要），MiMo web search（备用，上限9元） |
-| Tavily Key | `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` |
+| Tavily Key | `***`（凭据见本机 `~/.hermes/profiles/second/.env`） |
 | 搜索预警 | MiMo用量到8元预警 |
 
 ### 平台连接
 | 平台 | 状态 |
 |------|------|
-| WeChat (iLink) | ✅ Connected（home: o9cq800ir9-kY0mBT4lKLgIvl4bI@im.wechat） |
-| QQ Bot | ✅ Connected（home: 78E4A633E622D2ED9D001D6F7BE3DCFA） |
+| WeChat (iLink) | ✅ Connected（home ID 已脱敏，见本机配置） |
+| QQ Bot | ✅ Connected（home ID 已脱敏，见本机配置） |
 | HF API | ❌ 全站被墙，替代：ModelScope/豆包MCP |
 
 ### 服务管理
@@ -168,7 +169,7 @@ hermes gateway status --profile second
 
 ### 本地服务
 ```bash
-cd ~/Desktop/"WX hermes workspace"/yuanmingyuan-3d/v3 && python3 -m http.server 8766
+cd <workspace>/yuanmingyuan-3d/v3 && python3 -m http.server 8766
 ```
 
 ### V3已实现功能
@@ -269,7 +270,7 @@ taste-skill, ui-ux-pro-max, redesign-skill, visual-intelligence, skill-vetter等
 
 ### 常用Git操作
 ```bash
-cd ~/Desktop/"WX hermes workspace"/yuanmingyuan-3d
+cd <workspace>/yuanmingyuan-3d
 git add -A
 git commit -m "描述"
 git push origin main
@@ -316,5 +317,5 @@ git reset --hard b66f7e1
 - 用户明确表示"另一个hermes不能正常使用"时应主动排查并修复
 
 ### 文件同步
-- `~/Desktop/WX hermes workspace/yuanmingyuan-3d/` ↔ `~/Desktop/学校/圆明园v3/`
+- `<workspace>/yuanmingyuan-3d/` ↔ `<workspace>/圆明园v3/`（另一份副本）
 - 两处必须保持同步
